@@ -22,9 +22,9 @@ All notable changes to this project are recorded here.
 
 ### Fixed
 
-- `regllm export --to nebius --split train` writes a README that does not reference the validation file it did not write, and `--split eval` omits the missing training file (#252).
 - User-supplied text, markdown and HTML files saved with a UTF-8 BOM keep their first provision (#246).
 - `text_ref` in the front matter of a markdown or text provision file works like it does in JSON: the referenced file is no longer read as a provision of its own.
+- `regllm export --to nebius --split train` writes a README that does not reference the validation file it did not write, and `--split eval` omits the missing training file (#252).
 - Section headings with a lower-case letter suffix (Section 12a) are split into their own provision (#247).
 - `--source ecfr --date` rejects impossible calendar dates such as 2026-13-45 and 2026-02-30 before they can appear in source URLs (#162).
 - `regllm-tinker export`, the NeMo Gym installer and the AWS Nova Forge bundler print a one-line error instead of a traceback for a missing or empty records path (#185).
