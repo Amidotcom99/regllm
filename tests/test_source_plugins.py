@@ -79,6 +79,31 @@ def test_first_package_wins_when_two_plugins_share_a_name(install, tmp_path, cap
     assert "'mybank' from package b-pkg: a-pkg already provides it" in capsys.readouterr().err
 
 
+def test_plugin_receives_source_specific_flags(install, tmp_path):
+    received = []
+
+    def factory(o, client, clock):
+        received.append(o)
+        return LocalTextAdapter(o.path)
+
+    install(
+        entry_point(loads=SourceSpec("mybank", "MyBank rulebook", False, "user-files", factory))
+    )
+    options = SourceOptions(
+        path=str(tmp_path),
+        select=["chapter=1"],
+        date="2025-01-01",
+        celex=["32016R0679"],
+        articles=["1"],
+    )
+    assert isinstance(create_adapter("mybank", options), LocalTextAdapter)
+    assert received == [options]
+    assert received[0].select == ["chapter=1"]
+    assert received[0].date == "2025-01-01"
+    assert received[0].celex == ["32016R0679"]
+    assert received[0].articles == ["1"]
+
+
 BROKEN = [
     (ImportError("no module named 'mybank'"), "ImportError: no module named 'mybank'"),
     ("not a spec", "TypeError: expected a SourceSpec, got str"),

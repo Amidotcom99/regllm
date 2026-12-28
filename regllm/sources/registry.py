@@ -390,7 +390,7 @@ def create_adapter(
             f"--law-text-ships applies only to {' and '.join(LAW_TEXT_SHIPS)}, not {name}"
         )
     for flag, sources, attr in SOURCE_ONLY_FLAGS:
-        if getattr(options, attr) and name not in sources:
+        if name in SOURCES and getattr(options, attr) and name not in sources:
             raise SourceError(f"{flag} applies only to {' and '.join(sources)}, not {name}")
     if options.offline and spec.network and not options.path:
         raise SourceError(
